@@ -11,7 +11,7 @@ kind create cluster --config bgp-2.yaml
 No need to install Calico.
 Install frr router with kubectl apply -f https://raw.githubusercontent.com/metallb/frr-k8s/main/config/all-in-one/frr-k8s.yaml
 
-In file frrconfiguration is the config for the FRR with the BGP information of the both BGP clusters.
+In file frrconfiguration2 is the config for the FRR with the BGP information of the both BGP clusters.
 To get the ip addressen run the following commands:
 ```bash
 ROUTER_IP=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' frr-router-control-plane)
