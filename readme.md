@@ -102,9 +102,21 @@ spec:
 
 Now if you create a service with type loadbalancer you will see that it get a external ip from the ippool.
 
+### Block IP CIDR BGP advertising
+```yaml
+apiVersion: projectcalico.org/v3
+kind: BGPFilter
+metadata:
+  name: frr-router-filter
+spec:
+  exportV4:
+    - action: Accept
+      matchOperator: In
+      cidr: 172.18.251.0/24
+    - action: Reject
+```
 
-
-
+Usefull commands:
 kubectl --context kind-frr-router exec -n frr-k8s-system ds/frr-k8s-daemon -c frr -- vtysh -c "show bgp summary"
 kubectl --context kind-frr-router exec -n frr-k8s-system ds/frr-k8s-daemon -c frr -- vtysh -c "show bgp ipv4 unicast neighbors 172.18.0.3 
 kubectl --context kind-bgp-1 exec -n calico-system ds/calico-node -- birdcl show route
