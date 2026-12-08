@@ -1,0 +1,59 @@
+apiVersion: frrk8s.metallb.io/v1beta1
+kind: FRRConfiguration
+metadata:
+  name: central-bgp-router
+  namespace: frr-k8s-system
+spec:
+  bgp:
+    routers:
+    - asn: 65000
+      id: 172.18.0.2
+      neighbors:
+      - address: 172.18.0.4
+        addressFamilies:
+        - unicast
+        asn: 65001
+        disableMP: false
+        dualStackAddressFamily: false
+        toReceive:
+          allowed:
+            mode: all
+        toAdvertise:
+          allowed:
+            mode: all
+      - address: 172.18.0.3
+        addressFamilies:
+        - unicast
+        asn: 65001
+        disableMP: false
+        dualStackAddressFamily: false
+        toReceive:
+          allowed:
+            mode: all
+        toAdvertise:
+          allowed:
+            mode: all
+      - address: 172.18.0.6
+        addressFamilies:
+        - unicast
+        asn: 65002
+        disableMP: false
+        dualStackAddressFamily: false
+        toReceive:
+          allowed:
+            mode: all
+        toAdvertise:
+          allowed:
+            mode: all
+      - address: 172.18.0.5
+        addressFamilies:
+        - unicast
+        asn: 65002
+        disableMP: false
+        dualStackAddressFamily: false
+        toReceive:
+          allowed:
+            mode: all
+        toAdvertise:
+          allowed:
+            mode: all

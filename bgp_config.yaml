@@ -1,0 +1,26 @@
+ROUTER_IP=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' frr-router-control-plane)
+
+for i in 1 2; do
+  CTX="kind-bgp-${i}"
+  ASN="6500${i}"
+done
+
+kubectl --context "$CTX" apply
+apiVersion: projectcalico.org/v3
+kind: BGPConfiguration
+metadata:
+  name: default
+spec:
+  logSeverityScreen: Info
+  nodeToNodeMeshEnabled: true
+  asNumber: ${ASN}
+---
+apiVersion: projectcalico.org/v3
+kind: BGPPeer
+metadata:
+  name: frr-router
+spec:
+  peerIP: ${ROUTER_IP}
+  asNumber: 65000
+
+

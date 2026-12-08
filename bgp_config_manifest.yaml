@@ -1,0 +1,18 @@
+apiVersion: projectcalico.org/v3
+kind: BGPConfiguration
+metadata:
+  name: default
+spec:
+  asNumber: 65001
+  logSeverityScreen: Info
+  nodeToNodeMeshEnabled: true
+  programClusterRoutes: EnabledNoEncapOnly
+  serviceLoadBalancerAggregation: Disabled
+---
+apiVersion: projectcalico.org/v3
+kind: BGPPeer
+metadata:
+  name: frr-router
+spec:
+  peerIP: 172.18.0.2
+  asNumber: 65000
