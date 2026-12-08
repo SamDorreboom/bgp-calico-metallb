@@ -1,4 +1,4 @@
-Install frr cluster and frr-k8s
+# bgp-calico-metallb
 
 ## Create clusters
 ```zsh
@@ -11,7 +11,10 @@ kind create cluster --config bgp-2.yaml
 No need to install Calico.
 Install frr router with kubectl apply -f https://raw.githubusercontent.com/metallb/frr-k8s/main/config/all-in-one/frr-k8s.yaml
 
-In file frrconfiguration2 is the config for the FRR with the BGP information of the both BGP clusters.
+To allow the bgp from the bgp clusters to the FRR router apply the following files:
+To allow all cluster use [frrconfiguration_automatic.yaml](frrconfiguration_automatic.yaml)
+Only specify allowed clusters [frrconfiguration.yaml](frrconfiguration.yaml)
+
 To get the ip addressen run the following commands:
 ```bash
 ROUTER_IP=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' frr-router-control-plane)
@@ -20,8 +23,6 @@ BGP1_WK_IP=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}
 BGP2_CP_IP=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' bgp-2-control-plane)
 BGP2_WK_IP=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' bgp-2-worker)
 ```
-
-
 
 ## On the bgp clusters
 You wil see some pods on pending because there is no CNI.
